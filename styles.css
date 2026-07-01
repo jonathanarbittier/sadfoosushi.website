@@ -1,0 +1,1601 @@
+:root {
+  --black: #050507;
+  --ink: #101014;
+  --navy: #071327;
+  --paper: #f6f0dc;
+  --paper-2: #fff8e4;
+  --blue: #008cff;
+  --blue-2: #00d5ff;
+  --red: #ff2b2b;
+  --yellow: #ffd51f;
+  --pink: #ff3fb7;
+  --green: #9cff35;
+  --orange: #ff7a18;
+  --muted: #d8d2be;
+  --shadow-hard: 8px 8px 0 rgba(0, 0, 0, 0.94);
+  --shadow-blue: 8px 8px 0 #008cff;
+  --shadow-red: 8px 8px 0 #ff2b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 22% 7%, rgba(0, 140, 255, 0.28), transparent 26rem),
+    radial-gradient(circle at 82% 13%, rgba(255, 43, 43, 0.22), transparent 21rem),
+    linear-gradient(135deg, #020204 0%, #071327 48%, #050507 100%);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.13;
+  mix-blend-mode: screen;
+  background-image:
+    repeating-radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.9) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 7px);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  color: var(--black);
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  font-weight: 900;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(2, 3, 8, 0.76);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(17px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1240px, calc(100% - 1rem));
+  min-height: 74px;
+  margin-inline: auto;
+  gap: 1rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--paper);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-shadow: 2px 2px 0 var(--blue), 4px 4px 0 var(--red);
+  white-space: nowrap;
+}
+
+.brand-mark small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2rem;
+  min-height: 1.6rem;
+  padding: 0.12rem 0.4rem;
+  color: var(--black);
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--blue);
+  font-family: Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.nav-menu a {
+  padding: 0.6rem 0.74rem;
+  color: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.nav-menu a:not(.nav-cta):hover,
+.nav-menu a:not(.nav-cta):focus-visible {
+  color: var(--yellow);
+}
+
+.nav-cta {
+  margin-left: 0.35rem;
+  color: var(--black) !important;
+  background: var(--green);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--pink);
+  transform: rotate(-2deg);
+}
+
+.nav-toggle {
+  display: none;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  background: var(--paper);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 4px auto;
+  background: var(--black);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(340px, 1.12fr);
+  align-items: center;
+  min-height: calc(100vh - 74px);
+  padding: clamp(4rem, 8vw, 7.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.hero-bg-word {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  z-index: -1;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.08);
+  font-family: Anton, Impact, sans-serif;
+  font-size: min(28vw, 23rem);
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow,
+.section-kicker,
+.mini-sticker,
+.menu-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 1.72rem;
+  padding: 0.18rem 0.58rem;
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-size: 0.73rem;
+  font-weight: 1000;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.95);
+}
+
+.sticker-blue {
+  background: var(--blue-2);
+  transform: rotate(-3deg);
+}
+
+.sticker-yellow {
+  background: var(--yellow);
+}
+
+.sticker-red {
+  color: var(--paper);
+  background: var(--red);
+}
+
+.sticker-green {
+  background: var(--green);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: Anton, Impact, sans-serif;
+  line-height: 0.88;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 9ch;
+  margin: 1.1rem 0 1.3rem;
+  color: var(--paper);
+  font-size: clamp(5rem, 13vw, 11.5rem);
+  text-shadow: 5px 5px 0 var(--blue), 10px 10px 0 var(--red);
+}
+
+.hero-subhead {
+  max-width: 42rem;
+  margin-bottom: 1rem;
+  color: #fff6d7;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(1.25rem, 2.3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.hero-meta {
+  max-width: 34rem;
+  margin-bottom: 1.8rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.15rem;
+  padding: 0.8rem 1.1rem;
+  border: 2px solid var(--black);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translate(-2px, -2px) rotate(-1deg);
+}
+
+.button-primary {
+  color: var(--black);
+  background: var(--yellow);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  box-shadow: 9px 9px 0 var(--red);
+}
+
+.button-secondary {
+  color: var(--paper);
+  background: var(--blue);
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  box-shadow: 9px 9px 0 var(--pink);
+}
+
+.hero-collage {
+  position: relative;
+  min-height: clamp(31rem, 48vw, 44rem);
+}
+
+.collage-card,
+.flyer,
+.logo-stamp,
+.mini-sticker {
+  position: absolute;
+}
+
+.food-card-main {
+  right: 0;
+  top: 7%;
+  width: min(92%, 620px);
+  overflow: hidden;
+  background: var(--paper);
+  border: 3px solid var(--black);
+  box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.92), -8px -8px 0 var(--blue);
+  transform: rotate(3deg);
+}
+
+.food-card-main img {
+  width: 100%;
+  aspect-ratio: 1.05 / 1;
+  object-fit: cover;
+  object-position: 64% 50%;
+  filter: contrast(1.08) saturate(1.14);
+}
+
+.tape {
+  position: absolute;
+  width: 7.5rem;
+  height: 2.05rem;
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(255, 255, 255, 0.6) 8% 15%, transparent 15% 25%),
+    rgba(255, 245, 173, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  mix-blend-mode: hard-light;
+}
+
+.tape-left {
+  left: 6%;
+  top: -0.85rem;
+  transform: rotate(-8deg);
+}
+
+.tape-right {
+  right: 11%;
+  bottom: -0.7rem;
+  transform: rotate(10deg);
+}
+
+.flyer {
+  left: 0;
+  bottom: 6%;
+  width: min(17rem, 46vw);
+  min-height: 15rem;
+  padding: 1rem;
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  transform: rotate(-7deg);
+  clip-path: polygon(0 2%, 100% 0, 98% 92%, 91% 91%, 89% 100%, 75% 95%, 63% 100%, 44% 96%, 27% 100%, 12% 94%, 0 97%);
+}
+
+.flyer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(-12deg, rgba(0, 0, 0, 0.15) 0 2px, transparent 2px 7px),
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.4), transparent 8rem);
+  pointer-events: none;
+}
+
+.flyer-pink {
+  background: var(--pink);
+}
+
+.flyer-date {
+  display: inline-grid;
+  place-items: center;
+  width: 3.7rem;
+  height: 3.7rem;
+  margin-bottom: 1rem;
+  color: var(--paper);
+  background: var(--black);
+  border-radius: 50%;
+  font-weight: 1000;
+}
+
+.flyer h2 {
+  position: relative;
+  margin-bottom: 0.5rem;
+  color: var(--yellow);
+  -webkit-text-stroke: 1px var(--black);
+  font-size: 3.3rem;
+  text-shadow: 3px 3px 0 var(--blue);
+}
+
+.flyer p,
+.flyer strong {
+  position: relative;
+  display: block;
+  margin: 0;
+  font-weight: 1000;
+}
+
+.logo-stamp {
+  right: 5%;
+  bottom: 2%;
+  display: grid;
+  place-items: center;
+  width: min(12rem, 34vw);
+  aspect-ratio: 1;
+  color: var(--blue);
+  background: var(--paper-2);
+  border: 4px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--paper-2), 8px 8px 0 rgba(0, 0, 0, 0.9);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.2rem;
+  line-height: 0.85;
+  text-align: center;
+  transform: rotate(10deg);
+}
+
+.logo-stamp small {
+  color: var(--black);
+  font-family: Inter, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 1000;
+}
+
+.tower-icon {
+  position: relative;
+  width: 2.2rem;
+  height: 4.6rem;
+  border: 3px solid var(--blue);
+  border-top: 0;
+}
+
+.tower-icon::before,
+.tower-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--blue);
+}
+
+.tower-icon::before {
+  top: -0.5rem;
+  width: 4rem;
+  height: 0.7rem;
+}
+
+.tower-icon::after {
+  top: -1.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+}
+
+.tower-icon span {
+  position: absolute;
+  left: 50%;
+  bottom: -0.95rem;
+  width: 4rem;
+  height: 1rem;
+  transform: translateX(-50%);
+  border: 3px solid var(--blue);
+  border-top: 0;
+}
+
+.mini-sticker {
+  z-index: 4;
+  font-family: "Space Grotesk", Inter, sans-serif;
+}
+
+.hero-collage .sticker-yellow {
+  left: 8%;
+  top: 8%;
+  transform: rotate(9deg);
+}
+
+.hero-collage .sticker-red {
+  right: 0;
+  top: 4%;
+  transform: rotate(-7deg);
+}
+
+.hero-collage .sticker-green {
+  left: 42%;
+  bottom: 0;
+  transform: rotate(-3deg);
+}
+
+.doodle {
+  position: absolute;
+  z-index: 5;
+}
+
+.star-one,
+.star-two {
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--yellow);
+  clip-path: polygon(50% 0, 61% 36%, 98% 35%, 68% 57%, 79% 92%, 50% 70%, 21% 92%, 32% 57%, 2% 35%, 39% 36%);
+  filter: drop-shadow(3px 3px 0 var(--black));
+}
+
+.star-one {
+  left: 21%;
+  top: 30%;
+  transform: rotate(18deg);
+}
+
+.star-two {
+  right: 15%;
+  bottom: 28%;
+  background: var(--green);
+  transform: rotate(-18deg) scale(0.8);
+}
+
+.sauce-drop {
+  right: 32%;
+  top: 4%;
+  width: 2rem;
+  height: 2.8rem;
+  background: var(--red);
+  border: 3px solid var(--black);
+  border-radius: 60% 60% 70% 70%;
+  transform: rotate(20deg);
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+
+.intro-strip {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 2rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  overflow: hidden;
+  color: var(--black);
+  background: var(--yellow);
+  border-block: 3px solid var(--black);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: inset 0 -6px 0 var(--red);
+}
+
+.intro-strip div {
+  white-space: nowrap;
+}
+
+.about {
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.38fr);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 2.2rem;
+}
+
+.section-kicker {
+  margin-bottom: 0.8rem;
+  background: var(--green);
+}
+
+.about h2,
+.section-heading h2,
+.booking h2,
+.final-cta h2 {
+  margin-bottom: 1rem;
+  color: var(--paper);
+  font-size: clamp(3.6rem, 8vw, 7.6rem);
+  text-shadow: 4px 4px 0 var(--blue), 8px 8px 0 var(--red);
+}
+
+.about p,
+.section-heading p,
+.booking p,
+.final-cta p {
+  max-width: 58rem;
+  color: #efe5c9;
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  font-weight: 700;
+}
+
+.zine-note {
+  position: relative;
+  padding: 1.2rem;
+  color: var(--black);
+  background: var(--paper);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-blue);
+  transform: rotate(3deg);
+}
+
+.zine-note::before {
+  content: "";
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  top: -0.85rem;
+  height: 1.6rem;
+  background: rgba(255, 242, 180, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transform: rotate(-2deg);
+}
+
+.zine-note span {
+  display: block;
+  color: var(--red);
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.zine-note strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.4rem;
+  line-height: 0.95;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.feature-card {
+  position: relative;
+  min-height: 16rem;
+  padding: 1.25rem;
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  clip-path: polygon(1% 0, 100% 3%, 98% 97%, 83% 94%, 75% 100%, 54% 96%, 38% 100%, 20% 95%, 2% 99%);
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background:
+    radial-gradient(circle at 18% 20%, #fff 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(8deg, transparent 0 11px, rgba(0, 0, 0, 0.2) 11px 12px);
+  pointer-events: none;
+}
+
+.feature-card span,
+.feature-card h3,
+.feature-card p {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card span {
+  display: block;
+  margin-bottom: 2.4rem;
+  font-weight: 1000;
+}
+
+.feature-card h3 {
+  margin-bottom: 0.6rem;
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.feature-card p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.accent-blue {
+  background: var(--blue-2);
+  transform: rotate(-2deg);
+}
+
+.accent-yellow {
+  background: var(--yellow);
+  transform: rotate(1.5deg);
+}
+
+.accent-red {
+  color: var(--paper);
+  background: var(--red);
+  transform: rotate(-1deg);
+}
+
+.menu-section {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+  background:
+    linear-gradient(135deg, rgba(246, 240, 220, 0.94), rgba(255, 213, 31, 0.84)),
+    repeating-linear-gradient(90deg, transparent 0 24px, rgba(0, 0, 0, 0.1) 24px 25px);
+  color: var(--black);
+  border-block: 4px solid var(--black);
+}
+
+.menu-section::before,
+.menu-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(135deg, var(--black) 25%, transparent 25%) 0 0 / 18px 18px,
+    linear-gradient(225deg, var(--black) 25%, transparent 25%) 0 0 / 18px 18px;
+}
+
+.menu-section::before {
+  top: 0;
+}
+
+.menu-section::after {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.menu-section .section-heading h2 {
+  color: var(--black);
+  text-shadow: 4px 4px 0 var(--paper), 8px 8px 0 var(--blue);
+}
+
+.menu-section .section-heading p {
+  color: var(--black);
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+}
+
+.skewed-heading {
+  transform: rotate(-1deg);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.menu-card {
+  position: relative;
+  display: flex;
+  min-height: 27rem;
+  flex-direction: column;
+  padding: 0.8rem;
+  background: var(--paper-2);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.menu-card:nth-child(2n) {
+  transform: rotate(1.2deg);
+}
+
+.menu-card:nth-child(3n) {
+  transform: rotate(-1.4deg);
+}
+
+.menu-card:hover {
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: 12px 12px 0 var(--red);
+}
+
+.menu-art {
+  position: relative;
+  min-height: 13rem;
+  margin-bottom: 0.85rem;
+  border: 2px solid var(--black);
+  overflow: hidden;
+  background-color: #111;
+}
+
+.menu-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.45), transparent 4rem),
+    repeating-linear-gradient(-15deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 8px);
+  mix-blend-mode: screen;
+}
+
+.image-crop {
+  background-image: url("assets/sad-foo-hero-collage.png");
+  background-size: 210%;
+  background-position: 72% 48%;
+}
+
+.spicy-roll {
+  background:
+    radial-gradient(circle at 55% 45%, #fff6df 0 1.8rem, #111 1.9rem 2.5rem, transparent 2.6rem),
+    radial-gradient(circle at 32% 55%, #ffe5bb 0 1.7rem, #111 1.8rem 2.4rem, transparent 2.5rem),
+    radial-gradient(circle at 76% 58%, #ffefe0 0 1.5rem, #111 1.6rem 2.25rem, transparent 2.35rem),
+    linear-gradient(135deg, var(--red), var(--pink) 48%, var(--orange));
+}
+
+.saucy-specials {
+  background:
+    radial-gradient(circle at 18% 22%, var(--yellow) 0 1.6rem, transparent 1.7rem),
+    radial-gradient(circle at 72% 42%, var(--red) 0 3rem, transparent 3.1rem),
+    repeating-linear-gradient(18deg, var(--blue) 0 16px, #071327 16px 34px);
+}
+
+.late-night {
+  background:
+    radial-gradient(circle at 70% 30%, #fff 0 1.1rem, transparent 1.2rem),
+    radial-gradient(circle at 45% 55%, var(--green) 0 2.4rem, transparent 2.5rem),
+    linear-gradient(135deg, #020204, #072b62 54%, #ff2b2b);
+}
+
+.custom-plates {
+  background:
+    linear-gradient(110deg, transparent 0 24%, rgba(0, 0, 0, 0.42) 24% 28%, transparent 28% 58%, rgba(0, 0, 0, 0.5) 58% 64%, transparent 64%),
+    radial-gradient(circle at 30% 52%, var(--paper) 0 2rem, var(--black) 2.1rem 2.8rem, transparent 2.9rem),
+    radial-gradient(circle at 68% 42%, var(--paper) 0 2rem, var(--black) 2.1rem 2.8rem, transparent 2.9rem),
+    var(--blue);
+}
+
+.chaos-box {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.12), transparent 38%),
+    url("assets/sad-foo-hero-collage.png");
+  background-size: 180%;
+  background-position: 86% 50%;
+  filter: hue-rotate(16deg) contrast(1.18);
+}
+
+.menu-tag {
+  margin-bottom: 0.8rem;
+  background: var(--green);
+}
+
+.menu-card:nth-child(2n) .menu-tag {
+  background: var(--pink);
+}
+
+.menu-card:nth-child(3n) .menu-tag {
+  background: var(--blue-2);
+}
+
+.menu-card h3 {
+  margin-bottom: 0.45rem;
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.menu-card p {
+  margin-bottom: 0.25rem;
+  font-weight: 800;
+}
+
+.events {
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.event-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+  padding: 1rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+.event-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 1rem;
+  min-height: 22rem;
+  padding: 1rem;
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  clip-path: polygon(1% 0, 98% 2%, 100% 88%, 95% 90%, 100% 100%, 82% 96%, 73% 100%, 52% 95%, 37% 100%, 20% 96%, 0 100%, 2% 13%);
+}
+
+.event-card::before {
+  content: "MORE INFO ON INSTAGRAM";
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.95rem;
+  padding: 0.25rem 0.45rem;
+  color: var(--paper);
+  background: var(--black);
+  font-size: 0.66rem;
+  font-weight: 1000;
+  transform: rotate(-2deg);
+}
+
+.event-blue {
+  background: var(--blue-2);
+  transform: rotate(-2deg);
+}
+
+.event-yellow {
+  background: var(--yellow);
+  transform: rotate(1deg);
+}
+
+.event-pink {
+  background: var(--pink);
+  transform: rotate(2deg);
+}
+
+.date-block {
+  display: grid;
+  align-self: start;
+  min-height: 6rem;
+  place-items: center;
+  color: var(--paper);
+  background: var(--black);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+.date-block span {
+  align-self: end;
+  font-weight: 1000;
+  line-height: 1;
+}
+
+.date-block strong {
+  align-self: start;
+  font-family: Anton, Impact, sans-serif;
+  font-size: 3.2rem;
+  line-height: 0.95;
+}
+
+.event-card h3 {
+  margin-bottom: 0.8rem;
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(2.4rem, 4.3vw, 4.7rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.event-card p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 1000;
+}
+
+.event-card small {
+  display: inline-flex;
+  padding: 0.2rem 0.38rem;
+  color: var(--paper);
+  background: var(--black);
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.booking {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+  background: #08080c;
+  border-block: 4px solid var(--black);
+}
+
+.booking::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background:
+    linear-gradient(135deg, transparent 0 47%, rgba(0, 140, 255, 0.45) 47% 52%, transparent 52%),
+    radial-gradient(circle at 82% 24%, rgba(255, 63, 183, 0.28), transparent 20rem);
+  pointer-events: none;
+}
+
+.booking-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.62fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.badge-row span {
+  padding: 0.45rem 0.7rem;
+  color: var(--black);
+  background: var(--paper);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--blue);
+  font-size: 0.8rem;
+  font-weight: 1000;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+}
+
+.badge-row span:nth-child(2n) {
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 var(--red);
+  transform: rotate(2deg);
+}
+
+.booking-card {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  color: var(--black);
+  background: var(--paper);
+  border: 3px solid var(--black);
+  box-shadow: 12px 12px 0 var(--blue), -7px -7px 0 var(--pink);
+  transform: rotate(1deg);
+}
+
+.booking-card::before {
+  content: "BOOKINGS INQUIRIES";
+  position: absolute;
+  right: 1rem;
+  top: -0.9rem;
+  padding: 0.24rem 0.55rem;
+  color: var(--black);
+  background: var(--green);
+  border: 2px solid var(--black);
+  font-size: 0.68rem;
+  font-weight: 1000;
+  transform: rotate(3deg);
+}
+
+.booking-card label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.booking-card input,
+.booking-card textarea {
+  width: 100%;
+  color: var(--black);
+  background: var(--paper-2);
+  border: 2px solid var(--black);
+  border-radius: 0;
+  padding: 0.78rem;
+  font-size: 0.94rem;
+  font-weight: 800;
+  outline: none;
+}
+
+.booking-card input:focus,
+.booking-card textarea:focus {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+
+.booking-card textarea {
+  resize: vertical;
+}
+
+.booking-card .button {
+  width: 100%;
+  margin-top: 0.2rem;
+}
+
+.feed {
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.feed-card {
+  position: relative;
+  display: flex;
+  min-height: 18rem;
+  flex-direction: column;
+  justify-content: end;
+  overflow: hidden;
+  padding: 1rem;
+  color: var(--paper);
+  background: var(--navy);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.feed-card:nth-child(3n) {
+  min-height: 23rem;
+}
+
+.feed-card:nth-child(2n) {
+  transform: rotate(1.4deg);
+}
+
+.feed-card:nth-child(2n + 1) {
+  transform: rotate(-1.2deg);
+}
+
+.feed-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.45), transparent 5rem),
+    repeating-linear-gradient(-10deg, rgba(0, 0, 0, 0.2) 0 2px, transparent 2px 8px);
+  opacity: 0.65;
+}
+
+.feed-card span,
+.feed-card strong {
+  position: relative;
+  z-index: 1;
+  transform: translateY(2.4rem);
+  transition: transform 180ms ease;
+}
+
+.feed-card span {
+  width: fit-content;
+  margin-bottom: 0.4rem;
+  padding: 0.23rem 0.45rem;
+  color: var(--black);
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  font-size: 0.68rem;
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.feed-card strong {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.8rem;
+  line-height: 0.9;
+}
+
+.feed-card:hover {
+  z-index: 2;
+  transform: scale(1.035) rotate(0deg);
+  filter: saturate(1.18);
+  box-shadow: 12px 12px 0 var(--blue);
+}
+
+.feed-card:hover span,
+.feed-card:hover strong,
+.feed-card:focus-within span,
+.feed-card:focus-within strong {
+  transform: translateY(0);
+}
+
+.feed-food {
+  background-image:
+    linear-gradient(to top, rgba(0, 0, 0, 0.86), transparent 58%),
+    url("assets/sad-foo-hero-collage.png");
+  background-size: auto, 260%;
+  background-position: center, 78% 48%;
+}
+
+.feed-flyer {
+  background:
+    linear-gradient(45deg, transparent 0 38%, rgba(0, 0, 0, 0.18) 38% 44%, transparent 44%),
+    repeating-linear-gradient(0deg, var(--pink) 0 24px, var(--yellow) 24px 44px, var(--blue) 44px 66px);
+}
+
+.feed-shirt {
+  color: var(--black);
+  background:
+    radial-gradient(circle at 50% 42%, var(--paper) 0 4rem, transparent 4.1rem),
+    linear-gradient(135deg, var(--green), var(--blue-2));
+}
+
+.feed-bts {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent),
+    url("assets/sad-foo-hero-collage.png");
+  background-size: auto, 230%;
+  background-position: center, 60% 48%;
+  filter: hue-rotate(-18deg);
+}
+
+.feed-date {
+  background:
+    radial-gradient(circle at 28% 38%, var(--red) 0 3rem, transparent 3.1rem),
+    radial-gradient(circle at 70% 42%, var(--paper) 0 3rem, transparent 3.1rem),
+    linear-gradient(135deg, var(--pink), #1b0633);
+}
+
+.feed-sign {
+  background:
+    linear-gradient(165deg, transparent 0 42%, rgba(0, 0, 0, 0.55) 42% 48%, transparent 48%),
+    linear-gradient(135deg, #020204, var(--blue) 46%, var(--red));
+}
+
+.feed-tattoo {
+  color: var(--black);
+  background:
+    radial-gradient(circle at 50% 42%, transparent 0 3.2rem, var(--black) 3.3rem 3.6rem, transparent 3.7rem),
+    repeating-radial-gradient(circle at 50% 42%, var(--paper) 0 6px, var(--yellow) 6px 10px, transparent 10px 18px),
+    var(--paper);
+}
+
+.feed-ranch {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent),
+    linear-gradient(135deg, #3a1207, var(--orange), var(--yellow));
+}
+
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+  background:
+    linear-gradient(90deg, rgba(0, 140, 255, 0.88), rgba(255, 43, 43, 0.84)),
+    url("assets/sad-foo-hero-collage.png");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: multiply;
+  border-block: 4px solid var(--black);
+}
+
+.final-cta::before {
+  content: "SAN ANTONIO";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
+  font-family: Anton, Impact, sans-serif;
+  font-size: min(15vw, 12rem);
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  white-space: nowrap;
+}
+
+.final-cta-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+}
+
+.final-cta h2 {
+  max-width: 11ch;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  align-items: center;
+  width: min(1240px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: 2rem 0;
+  color: var(--muted);
+}
+
+.footer strong {
+  display: block;
+  color: var(--paper);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.footer span,
+.footer a,
+.footer p {
+  display: block;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: var(--yellow);
+}
+
+@media (max-width: 1020px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+  }
+
+  .hero-collage {
+    min-height: 39rem;
+  }
+
+  .food-card-main {
+    width: min(80vw, 620px);
+  }
+
+  .feature-grid,
+  .menu-grid,
+  .event-wall {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card,
+  .event-card,
+  .menu-card {
+    min-height: auto;
+  }
+
+  .menu-grid {
+    gap: 1.25rem;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .final-cta-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav {
+    min-height: 68px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: 78px;
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.8rem;
+    background: rgba(5, 5, 7, 0.96);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+  }
+
+  .nav-menu.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-menu a {
+    padding: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-cta {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.55rem 1rem;
+    font-size: 1.25rem;
+    animation: none;
+  }
+
+  .hero-collage {
+    min-height: 35rem;
+  }
+
+  .food-card-main {
+    width: min(92vw, 570px);
+    right: 0;
+  }
+
+  .flyer {
+    width: min(15rem, 58vw);
+  }
+}
+
+@media (max-width: 620px) {
+  .section-shell {
+    width: min(100% - 1rem, 1180px);
+  }
+
+  .brand-mark {
+    font-size: 1.55rem;
+  }
+
+  .brand-mark small {
+    min-width: 2.7rem;
+    font-size: 0.62rem;
+  }
+
+  .hero {
+    padding-top: 3.2rem;
+  }
+
+  h1 {
+    font-size: clamp(4.2rem, 24vw, 6.6rem);
+    text-shadow: 3px 3px 0 var(--blue), 6px 6px 0 var(--red);
+  }
+
+  .about h2,
+  .section-heading h2,
+  .booking h2,
+  .final-cta h2 {
+    font-size: clamp(3rem, 16vw, 4.6rem);
+    text-shadow: 3px 3px 0 var(--blue), 6px 6px 0 var(--red);
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .hero-collage {
+    min-height: 32rem;
+  }
+
+  .food-card-main {
+    top: 6%;
+    width: 96%;
+  }
+
+  .food-card-main img {
+    aspect-ratio: 0.9 / 1;
+  }
+
+  .flyer {
+    bottom: 0;
+    left: 0.2rem;
+    width: 13.5rem;
+    min-height: 13rem;
+  }
+
+  .flyer h2 {
+    font-size: 2.4rem;
+  }
+
+  .logo-stamp {
+    width: 9.2rem;
+  }
+
+  .hero-collage .sticker-red {
+    top: 1%;
+  }
+
+  .hero-collage .sticker-yellow {
+    left: 1%;
+    top: 15%;
+  }
+
+  .feature-card,
+  .menu-card,
+  .event-card,
+  .booking-card,
+  .feed-card {
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.94);
+  }
+
+  .event-card {
+    grid-template-columns: 1fr;
+  }
+
+  .date-block {
+    width: 5.5rem;
+  }
+
+  .feed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-card,
+  .feed-card:nth-child(3n) {
+    min-height: 17rem;
+  }
+
+  .feed-card span,
+  .feed-card strong {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-35%);
+  }
+}
